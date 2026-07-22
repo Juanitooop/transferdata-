@@ -26,16 +26,43 @@ export default function BankSetupDashboard({ bank, isAccountBlocked, errorMessag
     return new Intl.NumberFormat('es-CO').format(parseInt(digits, 10));
   };
 
-  const isBancolombia = bank === 'bancolombia';
-  const bankName = isBancolombia ? 'Bancolombia' : 'Davivienda';
-
-  const brandClass = isBancolombia ? styles.bancolombiaBrand : styles.daviviendaBrand;
-  const navActiveClass = isBancolombia ? styles.bancolombiaNavActive : styles.daviviendaNavActive;
-  const cardClass = isBancolombia ? styles.bancolombiaCard : styles.daviviendaCard;
-  const functionalClass = isBancolombia ? styles.bancolombiaFunctional : styles.daviviendaFunctional;
-  const iconWrapperClass = isBancolombia ? styles.bancolombiaIconWrapper : styles.daviviendaIconWrapper;
-  const setupHeaderClass = isBancolombia ? styles.bancolombiaBtn : styles.daviviendaBtn;
-  const setupBtnClass = isBancolombia ? styles.bancolombiaBtn : styles.daviviendaBtn;
+  let bankName, brandClass, navActiveClass, cardClass, functionalClass, iconWrapperClass, setupHeaderClass, setupBtnClass;
+  
+  if (bank === 'bancolombia') {
+    bankName = 'Bancolombia';
+    brandClass = styles.bancolombiaBrand;
+    navActiveClass = styles.bancolombiaNavActive;
+    cardClass = styles.bancolombiaCard;
+    functionalClass = styles.bancolombiaFunctional;
+    iconWrapperClass = styles.bancolombiaIconWrapper;
+    setupHeaderClass = styles.bancolombiaBtn;
+    setupBtnClass = styles.bancolombiaBtn;
+  } else if (bank === 'davivienda') {
+    bankName = 'Davivienda';
+    brandClass = styles.daviviendaBrand;
+    navActiveClass = styles.daviviendaNavActive;
+    cardClass = styles.daviviendaCard;
+    functionalClass = styles.daviviendaFunctional;
+    iconWrapperClass = styles.daviviendaIconWrapper;
+    setupHeaderClass = styles.daviviendaBtn;
+    setupBtnClass = styles.daviviendaBtn;
+  } else {
+    bankName = 'Wells Fargo';
+    brandClass = styles.wellsfargoBrand;
+    navActiveClass = styles.wellsfargoNavActive;
+    cardClass = styles.wellsfargoCard;
+    functionalClass = styles.wellsfargoFunctional;
+    iconWrapperClass = styles.wellsfargoIconWrapper;
+    setupHeaderClass = styles.wellsfargoBtn;
+    setupBtnClass = styles.wellsfargoBtn;
+  }
+  
+  let functionalIconColor = 'white';
+  if (bank === 'bancolombia') {
+    functionalIconColor = 'black';
+  } else if (bank === 'wellsfargo') {
+    functionalIconColor = 'var(--wellsfargo-secondary)'; // Yellow icon
+  }
 
   const handleSetupSubmit = (e) => {
     e.preventDefault();
@@ -233,7 +260,7 @@ export default function BankSetupDashboard({ bank, isAccountBlocked, errorMessag
                 <div className={`${styles.optionCard} ${styles.functionalOption} ${functionalClass}`} onClick={() => onStartTransfer('normal')}>
                   <div className={styles.optionHeader}>
                     <div className={styles.optionIconWrapper} style={{backgroundColor: 'rgba(255,255,255,0.2)'}}>
-                      <Send size={24} color={isBancolombia ? 'black' : 'white'} />
+                      <Send size={24} color={functionalIconColor} />
                     </div>
                   </div>
                   <div>
@@ -245,7 +272,7 @@ export default function BankSetupDashboard({ bank, isAccountBlocked, errorMessag
                 <div className={`${styles.optionCard} ${styles.functionalOption} ${functionalClass}`} onClick={() => onStartTransfer('internacional')}>
                   <div className={styles.optionHeader}>
                     <div className={styles.optionIconWrapper} style={{backgroundColor: 'rgba(255,255,255,0.2)'}}>
-                      <SendHorizontal size={24} color={isBancolombia ? 'black' : 'white'} />
+                      <SendHorizontal size={24} color={functionalIconColor} />
                     </div>
                   </div>
                   <div>

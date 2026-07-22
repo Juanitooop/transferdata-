@@ -25,6 +25,15 @@ export default function BankSelection({ onSelectBank }) {
           <div className={styles.daviviendaLogo}>Davivienda</div>
           <div className={styles.cardText}>Transferencia desde Davivienda</div>
         </div>
+
+        <div 
+          className={`${styles.bankCard} ${styles.wellsfargo}`}
+          onClick={() => onSelectBank('wellsfargo')}
+        >
+          <Building2 size={48} color="var(--wellsfargo-primary)" />
+          <div className={styles.wellsfargoLogo}>Wells Fargo</div>
+          <div className={styles.cardText}>Transferencia desde Wells Fargo</div>
+        </div>
       </div>
     </div>
   );

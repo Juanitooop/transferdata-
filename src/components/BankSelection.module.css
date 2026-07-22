@@ -80,3 +80,21 @@
   color: var(--text-secondary);
   text-align: center;
 }
+
+.wellsfargo {
+  border-bottom: 4px solid var(--wellsfargo-primary);
+}
+
+.wellsfargo:hover {
+  border-color: var(--wellsfargo-primary);
+  background-color: #fffaf0;
+}
+
+.wellsfargoLogo {
+  color: var(--wellsfargo-primary);
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-weight: bold;
+  font-size: 1.75rem;
+  letter-spacing: 0.5px;
+}

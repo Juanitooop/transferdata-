@@ -32,11 +32,24 @@ export default function TransferDashboard({ bank, config, onBack }) {
     }
   };
 
-  const isBancolombia = bank === 'bancolombia';
-  const headerClass = isBancolombia ? styles.bancolombiaHeader : styles.daviviendaHeader;
-  const btnClass = isBancolombia ? styles.bancolombiaBtn : styles.daviviendaBtn;
-  const spinnerClass = isBancolombia ? styles.bancolombiaSpinner : styles.daviviendaSpinner;
-  const bankName = isBancolombia ? 'Bancolombia' : 'Davivienda';
+  let bankName, headerClass, btnClass, spinnerClass;
+  
+  if (bank === 'bancolombia') {
+    bankName = 'Bancolombia';
+    headerClass = styles.bancolombiaHeader;
+    btnClass = styles.bancolombiaBtn;
+    spinnerClass = styles.bancolombiaSpinner;
+  } else if (bank === 'davivienda') {
+    bankName = 'Davivienda';
+    headerClass = styles.daviviendaHeader;
+    btnClass = styles.daviviendaBtn;
+    spinnerClass = styles.daviviendaSpinner;
+  } else {
+    bankName = 'Wells Fargo';
+    headerClass = styles.wellsfargoHeader;
+    btnClass = styles.wellsfargoBtn;
+    spinnerClass = styles.wellsfargoSpinner;
+  }
   
   const currencySymbol = config.currency === 'USD' ? 'US$' : '$';
 

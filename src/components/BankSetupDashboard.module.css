@@ -444,6 +444,40 @@
 
 .bancolombiaBtn { background-color: var(--bancolombia-secondary); }
 .daviviendaBtn { background-color: var(--davivienda-primary); }
+.wellsfargoBtn { background-color: var(--wellsfargo-primary); }
+
+/* Wells Fargo Styles */
+.wellsfargoBrand {
+  background-color: var(--wellsfargo-primary);
+  color: white;
+  border-bottom: 4px solid var(--wellsfargo-secondary);
+  font-family: Georgia, serif; /* Wells fargo uses a serif font for their logo */
+  font-style: italic;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.wellsfargoNavActive {
+  background-color: #fff9e6;
+  color: var(--wellsfargo-primary);
+  border-right: 4px solid var(--wellsfargo-secondary);
+}
+
+.wellsfargoCard {
+  background: linear-gradient(135deg, #ba1620 0%, #8b0f15 100%);
+  border-top: 3px solid var(--wellsfargo-secondary);
+  box-shadow: 0 10px 20px -5px rgba(215, 30, 40, 0.4);
+}
+
+.wellsfargoFunctional {
+  border-left: 4px solid var(--wellsfargo-primary);
+  background: linear-gradient(to right, #fff9e6 0%, #ffffff 20%);
+}
+
+.wellsfargoIconWrapper {
+  background-color: var(--wellsfargo-primary);
+  color: var(--wellsfargo-secondary);
+}
 
 /* Blocked Banner */
 .blockedBanner {
